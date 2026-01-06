@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar - Sistem Kos</title>
+  <link rel="stylesheet" href="css/register-simple.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Back Link -->
+    <div class="back-link">
+      <a href="index.html">
+        <i class="fas fa-arrow-left"></i>
+         Kembali ke halaman utama
+      </a>
+    </div>
+
+    <h1 class="page-title">Daftar Akun Penghuni</h1>
+    
+    <hr class="divider" />
+
+    <!-- Pesan Error (dihidden dulu) -->
+    <div class="error-message" id="error-message" style="display: none;">
+      <i class="fas fa-exclamation-circle"></i>
+      <span id="error-text"></span>
+    </div>
+
+    <form id="form-register" class="register-form">
+      <div class="form-group">
+        <label for="name">
+          <i class="fas fa-user"></i>
+          Nama:
+        </label>
+        <input type="text" id="name" name="name" required />
+      </div>
+      
+      <div class="form-group">
+        <label for="username">
+          <i class="fas fa-at"></i>
+          Username:
+        </label>
+        <input type="text" id="username" name="username" required />
+      </div>
+      
+      <div class="form-group">
+        <label for="password">
+          <i class="fas fa-lock"></i>
+          Password:
+          <span class="password-hint">(minimal 6 karakter)</span>
+        </label>
+        <div class="password-input-wrapper">
+          <input type="password" id="password" name="password" required />
+          <button type="button" class="password-toggle" id="password-toggle">
+            <i class="fas fa-eye"></i>
+          </button>
+        </div>
+        <div class="password-strength">
+          <div class="strength-bar" id="strength-bar"></div>
+          <span class="strength-text" id="strength-text">Kekuatan password</span>
+        </div>
+      </div>
+      
+      <button type="submit" class="btn-register">
+        <i class="fas fa-user-plus"></i>
+        Daftar
+      </button>
+    </form>
+
+    <div class="login-link">
+      <p>
+        <i class="fas fa-sign-in-alt"></i>
+        Sudah punya akun?
+        <a href="login.html">Login di sini</a>
+      </p>
+    </div>
+  </div>
+
+  <script src="register.js"></script>
+</body>
+</html>

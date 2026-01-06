@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin - MyKos</title>
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+  <!-- Sidebar Navigation -->
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <i class="fas fa-user-shield"></i>
+        <h2>MyKos</h2>
+      </div>
+      <small>Dashboard Admin</small>
+    </div>
+
+    <div class="sidebar-menu">
+      <a href="#" class="menu-item active" data-section="dashboard">
+        <i class="fas fa-tachometer-alt"></i>
+        <span>Dashboard</span>
+      </a>
+      <a href="#" class="menu-item" data-section="kamar">
+        <i class="fas fa-bed"></i>
+        <span>Manajemen Kamar</span>
+      </a>
+      <a href="#" class="menu-item" data-section="pembayaran">
+        <i class="fas fa-credit-card"></i>
+        <span>Verifikasi Pembayaran</span>
+      </a>
+      <a href="#" class="menu-item" data-section="denda">
+        <i class="fas fa-clock"></i>
+        <span>Denda Kerusakan Fasilitas</span>
+      </a>
+      <a href="#" class="menu-item" data-section="takeover">
+        <i class="fas fa-exchange-alt"></i>
+        <span>Take Over</span>
+      </a>
+      <a href="#" class="menu-item" data-section="komplain">
+        <i class="fas fa-comment-dots"></i>
+        <span>Komplain Penghuni</span>
+      </a>
+    </div>
+
+    <div class="user-profile">
+      <div class="user-info" id="user-info-sidebar">
+        <i class="fas fa-user-circle"></i> Memuat...
+      </div>
+      <button class="btn-logout-sidebar" id="btn-logout-sidebar">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </button>
+    </div>
+  </div>
+
+  <!-- Overlay for mobile -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Main Content -->
+  <div class="main-content" id="main-content">
+    <!-- Top Header -->
+    <div class="top-header">
+      <button class="menu-toggle" id="menu-toggle">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div class="page-title">
+        <h1 id="page-title">Dashboard Admin</h1>
+      </div>
+      <div class="user-actions">
+        <a href="index.html" class="btn-home">
+          <i class="fas fa-home"></i> Beranda
+        </a>
+      </div>
+    </div>
+
+    <!-- Dashboard Content (Default View) -->
+    <div class="content-section active" id="dashboard">
+      <!-- Stats Cards -->
+      <div class="dashboard-grid">
+        <div class="dashboard-card">
+          <div class="card-header">
+            <h3>Total Kamar</h3>
+            <div class="card-icon icon-blue">
+              <i class="fas fa-bed"></i>
+            </div>
+          </div>
+          <div class="card-value" id="stat-total-kamar">0</div>
+          <div class="card-footer">Kamar terdaftar di sistem</div>
+        </div>
+
+        <div class="dashboard-card">
+          <div class="card-header">
+            <h3>Pembayaran Pending</h3>
+            <div class="card-icon icon-orange">
+              <i class="fas fa-money-bill-wave"></i>
+            </div>
+          </div>
+          <div class="card-value" id="stat-pending-pembayaran">0</div>
+          <div class="card-footer">Menunggu verifikasi</div>
+        </div>
+
+        <div class="dashboard-card">
+          <div class="card-header">
+            <h3>Komplain Aktif</h3>
+            <div class="card-icon icon-red">
+              <i class="fas fa-exclamation-circle"></i>
+            </div>
+          </div>
+          <div class="card-value" id="stat-komplain-aktif">0</div>
+          <div class="card-footer">Belum ditanggapi</div>
+        </div>
+
+        <div class="dashboard-card">
+          <div class="card-header">
+            <h3>Take Over Pending</h3>
+            <div class="card-icon icon-green">
+              <i class="fas fa-exchange-alt"></i>
+            </div>
+          </div>
+          <div class="card-value" id="stat-pending-takeover">0</div>
+          <div class="card-footer">Menunggu persetujuan</div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <h2 style="margin: 30px 0 15px 0;">Aksi Cepat</h2>
+      <div class="quick-actions">
+        <div class="action-btn" id="quick-tambah-kamar">
+          <i class="fas fa-plus-circle"></i>
+          <h3>Tambah Kamar</h3>
+          <p>Tambah kamar baru ke sistem</p>
+        </div>
+
+        <div class="action-btn" id="quick-verifikasi">
+          <i class="fas fa-check-circle"></i>
+          <h3>Verifikasi Pembayaran</h3>
+          <p>Cek pembayaran yang masuk</p>
+        </div>
+
+        <div class="action-btn" id="quick-kelola-komplain">
+          <i class="fas fa-comments"></i>
+          <h3>Kelola Komplain</h3>
+          <p>Tanggapi komplain penghuni</p>
+        </div>
+
+        <div class="action-btn" id="quick-kelola-denda">
+          <i class="fas fa-clock"></i>
+          <h3>Kelola Denda</h3>
+          <p>Verifikasi pembayaran denda</p>
+        </div>
+      </div>
+
+      <!-- Recent Activity -->
+      <h2 style="margin: 30px 0 15px 0;">Aktivitas Terbaru</h2>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Waktu</th>
+              <th>Aktivitas</th>
+              <th>Detail</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="recent-activity">
+            <tr>
+              <td colspan="4" class="loading">Memuat aktivitas...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Manajemen Kamar Section -->
+    <div class="content-section" id="kamar">
+      <h2 style="margin-bottom: 20px;">Manajemen Kamar</h2>
+
+      <!-- Form Tambah Kamar -->
+      <div class="form-container">
+        <h3 style="margin-bottom: 20px;"><i class="fas fa-plus-circle"></i> Tambah Kamar Baru</h3>
+        <form id="form-admin-add-room">
+          <div class="form-group">
+            <label for="nama-kamar"><i class="fas fa-door-closed"></i> Nama Kamar</label>
+            <input type="text" name="nama" id="nama-kamar" placeholder="Contoh: A-101" required>
+          </div>
+
+          <div class="form-group">
+            <label for="harga-kamar"><i class="fas fa-money-bill-wave"></i> Harga/Bulan</label>
+            <input type="number" name="harga_per_bulan" id="harga-kamar" placeholder="Contoh: 1500000" required>
+          </div>
+
+          <div class="form-group">
+            <label for="kapasitas-kamar"><i class="fas fa-users"></i> Kapasitas</label>
+            <input type="number" name="kapasitas" id="kapasitas-kamar" placeholder="Contoh: 2" required>
+          </div>
+
+          <div class="form-group">
+            <label for="fasilitas-kamar"><i class="fas fa-concierge-bell"></i> Fasilitas</label>
+            <input type="text" name="fasilitas" id="fasilitas-kamar" placeholder="Contoh: AC, Kamar Mandi Dalam, WiFi">
+          </div>
+
+          <div class="form-group">
+            <label for="deskripsi-kamar"><i class="fas fa-align-left"></i> Deskripsi</label>
+            <textarea name="deskripsi" id="deskripsi-kamar" rows="3" placeholder="Deskripsi kamar..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="foto-kamar"><i class="fas fa-camera"></i> Foto Kamar</label>
+            <input type="file" name="foto" id="foto-kamar" accept="image/*">
+            <small style="color: #666; display: block; margin-top: 5px;">
+              Format: JPG, PNG, GIF, WebP (Maks 5MB)
+            </small>
+          </div>
+
+          <button type="submit" class="btn-submit">
+            <i class="fas fa-save"></i> Simpan Kamar
+          </button>
+        </form>
+      </div>
+
+      <!-- Daftar Kamar -->
+      <h3 style="margin: 30px 0 15px 0;"><i class="fas fa-list"></i> Daftar Kamar</h3>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>No Kamar</th>
+              <th>Harga/Bulan</th>
+              <th>Kapasitas</th>
+              <th>Fasilitas</th>
+              <th>Foto</th>
+              <th>Status</th>
+              <th>Tgl ACC</th>
+              <th>Berakhir</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-admin-rooms">
+            <tr>
+              <td colspan="9" class="loading">Memuat data kamar...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Verifikasi Pembayaran Section -->
+    <div class="content-section" id="pembayaran">
+      <h2 style="margin-bottom: 20px;">Verifikasi Pembayaran</h2>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Penghuni</th>
+              <th>Kamar</th>
+              <th>Nominal</th>
+              <th>Bukti Transfer</th>
+              <th>Status</th>
+              <th>No Telp</th>
+              <th>KTP</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-admin-payments">
+            <tr>
+              <td colspan="9" class="loading">Memuat data pembayaran...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Denda Kerusakan Fasilitas Section -->
+    <div class="content-section" id="denda">
+      <h2 style="margin-bottom: 20px;">Denda Kerusakan Fasilitas</h2>
+      <div class="form-container" style="margin-bottom: 20px;">
+        <h3 style="margin-bottom: 10px;"><i class="fas fa-tools"></i> Tambah Denda Kerusakan</h3>
+        <form id="form-admin-create-penalty">
+          <div class="form-group">
+            <label for="penalty-booking"><i class="fas fa-bed"></i> Pilih Booking/Kamar</label>
+            <select id="penalty-booking" name="booking_id" required></select>
+          </div>
+          <div class="form-group">
+            <label for="penalty-nominal"><i class="fas fa-money-bill-wave"></i> Nominal Denda</label>
+            <input type="number" id="penalty-nominal" name="jumlah_denda" placeholder="Contoh: 300000" required>
+          </div>
+          <div class="form-group">
+            <label for="penalty-deskripsi"><i class="fas fa-align-left"></i> Deskripsi Kerusakan</label>
+            <textarea id="penalty-deskripsi" name="deskripsi_kerusakan" rows="3" placeholder="Contoh: Kerusakan pintu kamar, engsel patah" required></textarea>
+          </div>
+          <button type="submit" class="btn-submit">
+            <i class="fas fa-save"></i> Buat Denda
+          </button>
+        </form>
+      </div>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Penghuni</th>
+              <th>Kamar</th>
+              <th>Deskripsi Kerusakan</th>
+              <th>Jumlah Denda</th>
+              <th>Bukti Transfer</th>
+              <th>Status</th>
+              <th>Total Tagihan</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-admin-penalties">
+            <tr>
+              <td colspan="8" class="loading">Memuat data denda...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Take Over Section -->
+    <div class="content-section" id="takeover">
+      <h2 style="margin-bottom: 20px;">Pengajuan Take Over</h2>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Penghuni Lama</th>
+              <th>Penghuni Baru</th>
+              <th>No Telp Baru</th>
+              <th>KTP Baru</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-admin-takeovers">
+            <tr>
+              <td colspan="7" class="loading">Memuat data take over...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Komplain Penghuni Section -->
+    <div class="content-section" id="komplain">
+      <h2 style="margin-bottom: 20px;">Komplain Penghuni</h2>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Penghuni</th>
+              <th>Kamar</th>
+              <th>Judul</th>
+              <th>Pesan</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-admin-complaints">
+            <tr>
+              <td colspan="7" class="loading">Memuat data komplain...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+
+</html>

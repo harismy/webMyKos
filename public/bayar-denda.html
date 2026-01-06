@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bayar Denda - MyKos</title>
+  <link rel="stylesheet" href="css/tenant.css">
+  <link rel="stylesheet" href="css/bayar-denda.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+  <!-- Sidebar Navigation -->
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <i class="fas fa-home"></i>
+        <h2>MyKos</h2>
+      </div>
+      <small>Bayar Denda Kerusakan</small>
+    </div>
+    
+    <div class="sidebar-menu">
+      <a href="tenant.html" class="menu-item">
+        <i class="fas fa-arrow-left"></i>
+        <span>Kembali ke Dashboard</span>
+      </a>
+      <a href="tenant.html#dashboard" class="menu-item">
+        <i class="fas fa-tachometer-alt"></i>
+        <span>Dashboard</span>
+      </a>
+      <a href="tenant.html#denda" class="menu-item">
+        <i class="fas fa-clock"></i>
+        <span>Denda Kerusakan</span>
+      </a>
+      <a href="tenant.html#pembayaran" class="menu-item">
+        <i class="fas fa-credit-card"></i>
+        <span>Pembayaran</span>
+      </a>
+    </div>
+    
+    <div class="user-profile">
+      <div class="user-info" id="user-info-sidebar">
+        <i class="fas fa-user-circle"></i> Memuat...
+      </div>
+      <button class="btn-logout-sidebar" id="btn-logout-sidebar">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </button>
+    </div>
+  </div>
+  
+  <!-- Overlay for mobile -->
+  <div class="overlay" id="overlay"></div>
+  
+  <!-- Main Content -->
+  <div class="main-content" id="main-content">
+    <!-- Top Header -->
+    <div class="top-header">
+      <button class="menu-toggle" id="menu-toggle">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div class="page-title">
+        <h1 id="page-title">Bayar Denda Kerusakan Fasilitas</h1>
+      </div>
+      <div class="user-actions">
+        <a href="index.html" class="btn-home">
+          <i class="fas fa-home"></i> Beranda
+        </a>
+        <a href="tenant.html" class="btn-home" style="background-color: var(--accent-color);">
+          <i class="fas fa-user"></i> Dashboard
+        </a>
+      </div>
+    </div>
+    
+    <!-- Content -->
+    <div class="denda-container">
+      <div class="denda-card">
+        <div class="denda-header">
+          <i class="fas fa-exclamation-triangle"></i>
+          <h1>Bayar Denda Kerusakan Fasilitas</h1>
+        </div>
+        
+        <!-- Loading State -->
+        <div id="loading-state" class="loading-denda">
+          <i class="fas fa-spinner fa-spin"></i>
+          <h3>Memuat rincian denda...</h3>
+          <p>Silakan tunggu sebentar</p>
+        </div>
+        
+        <!-- Form Bayar Denda -->
+        <form id="form-denda" enctype="multipart/form-data" style="display: none;">
+          <input type="hidden" name="booking_id" id="booking_id">
+          <input type="hidden" name="extend_month" id="extend_month">
+          
+          <!-- Rincian Tagihan -->
+          <div class="info-box">
+            <h3><i class="fas fa-file-invoice-dollar"></i> Rincian Tagihan</h3>
+            <div id="info-tagihan">
+              <div class="info-row">
+                <span class="info-label">Kamar:</span>
+                <span class="info-value" id="info-kamar">-</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Deskripsi Kerusakan:</span>
+                <span class="info-value" id="info-deskripsi">-</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Denda Kerusakan:</span>
+                <span class="info-value" id="info-denda">Rp 0</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Harga Kamar / Bulan:</span>
+                <span class="info-value" id="info-harga-bulan">Rp 0</span>
+              </div>
+              <div class="total-row">
+                <div class="info-row">
+                  <span class="info-label">Total yang Harus Dibayar:</span>
+                  <span class="info-value" id="info-total-bayar">Rp 0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Upload Bukti Transfer -->
+          <div class="file-upload">
+            <label class="file-upload-label">
+              <i class="fas fa-upload"></i> Upload Bukti Pembayaran Denda Kerusakan
+            </label>
+            <input type="file" name="bukti" id="bukti-transfer" accept="image/*,.pdf,.jpg,.jpeg,.png" class="file-input" required>
+            <small style="color: #666; display: block; margin-top: 5px;">Format: JPG, PNG, atau PDF (Maks. 5MB)</small>
+            
+            <div class="file-preview" id="file-preview">
+              <i class="fas fa-file-invoice"></i>
+              <span id="file-name">Nama file akan muncul di sini</span>
+            </div>
+          </div>
+          
+          <!-- Catatan Penting -->
+          <div class="notes-box">
+            <h4><i class="fas fa-exclamation-circle"></i> Catatan Penting</h4>
+            <ul>
+              <li>Pastikan bukti transfer jelas terbaca</li>
+              <li>Pembayaran akan diverifikasi dalam 1x24 jam</li>
+              <li>Simpan bukti transfer sebagai arsip pribadi</li>
+              <li>Hubungi admin jika ada kendala pembayaran</li>
+            </ul>
+          </div>
+          
+          <!-- Action Buttons -->
+          <div class="btn-container">
+            <a href="tenant.html#denda" class="btn-kembali">
+              <i class="fas fa-arrow-left"></i> Kembali
+            </a>
+            <button type="submit" class="btn-submit">
+              <i class="fas fa-paper-plane"></i> Kirim Pembayaran Denda
+            </button>
+          </div>
+        </form>
+        
+        <!-- Error State -->
+        <div id="error-state" class="error-state">
+          <i class="fas fa-exclamation-circle"></i>
+          <h3>Terjadi Kesalahan</h3>
+          <p id="error-message">Gagal memuat data denda</p>
+          <a href="tenant.html#denda" class="btn-kembali">
+            <i class="fas fa-arrow-left"></i> Kembali ke Denda
+          </a>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Custom Alert Success -->
+    <div id="custom-alert-success" class="custom-alert">
+      <div class="custom-alert-icon success">
+        <i class="fas fa-check-circle"></i>
+      </div>
+      <h3>Pembayaran Berhasil Dikirim!</h3>
+      <p>Pembayaran denda Anda telah dikirim dan sedang menunggu verifikasi admin.</p>
+      <button id="alert-ok-btn" class="custom-alert-btn">
+        <i class="fas fa-check"></i> OK
+      </button>
+    </div>
+    
+    <!-- Custom Alert Error -->
+    <div id="custom-alert-error" class="custom-alert">
+      <div class="custom-alert-icon error">
+        <i class="fas fa-exclamation-circle"></i>
+      </div>
+      <h3>Gagal Mengirim Pembayaran</h3>
+      <p id="alert-error-message">Terjadi kesalahan saat mengirim pembayaran. Silakan coba lagi.</p>
+      <button id="error-ok-btn" class="custom-alert-btn error">
+        <i class="fas fa-times"></i> Tutup
+      </button>
+    </div>
+    
+    <!-- Alert Overlay -->
+    <div id="alert-overlay" class="custom-alert-overlay"></div>
+  </div>
+
+  <script src="bayar-denda.js"></script>
+</body>
+</html>

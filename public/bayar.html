@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bayar Kamar - MyKos</title>
+  <link rel="stylesheet" href="css/bayar.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <h1><i class="fas fa-credit-card"></i> Bayar Kamar</h1>
+    
+    <div class="user-nav">
+      <div class="user-info" id="user-info">
+        <i class="fas fa-user-circle"></i>
+        <span>Memuat...</span>
+      </div>
+      <div class="nav-buttons">
+        <button id="btn-logout" class="btn-logout">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+        <a href="tenant.html" class="btn-back">
+          <i class="fas fa-arrow-left"></i> Kembali ke Dashboard
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Booking Information -->
+  <div class="booking-card">
+    <h2><i class="fas fa-receipt"></i> Detail Booking</h2>
+    <div class="booking-summary" id="booking-summary">
+      Memuat data booking...
+    </div>
+    <div class="extend-info" id="info-extend" style="display: none;">
+      <i class="fas fa-calendar-plus"></i>
+      <span id="extend-text"></span>
+    </div>
+  </div>
+
+  <!-- Payment Information -->
+  <div class="payment-methods">
+    <h2><i class="fas fa-info-circle"></i> Informasi Pembayaran</h2>
+    
+    <div class="info-box">
+      <h3><i class="fas fa-exclamation-circle"></i> Petunjuk Pembayaran</h3>
+      <ul>
+        <li>Lakukan transfer sesuai nominal booking</li>
+        <li>Sertakan kode booking pada keterangan transfer</li>
+        <li>Upload bukti transfer yang jelas dan terbaca</li>
+        <li>Pembayaran akan diverifikasi dalam 1x24 jam</li>
+      </ul>
+    </div>
+    
+    <div class="method-grid">
+      <div class="method-card">
+        <h3><i class="fas fa-university"></i> Transfer Bank</h3>
+        <p><strong>Bank ABC</strong></p>
+        <p class="highlight">No. Rekening: 123456789</p>
+        <p>a.n. MyKos Management</p>
+      </div>
+      
+      <div class="method-card">
+        <h3><i class="fas fa-mobile-alt"></i> DANA</h3>
+        <p class="highlight">08123456789</p>
+        <p>a.n. MyKos Management</p>
+      </div>
+      
+      <div class="method-card">
+        <h3><i class="fas fa-qrcode"></i> QRIS</h3>
+        <p>Scan kode QR untuk pembayaran</p>
+        <div class="qris-placeholder">
+          <div class="qris-box">
+            <i class="fas fa-qrcode"></i>
+          </div>
+          <p style="font-size: 0.9rem; color: #666; margin-top: 5px;">
+            [Gambar QRIS akan ditampilkan di sini]
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Upload Bukti Pembayaran -->
+  <div class="upload-form">
+    <h2><i class="fas fa-upload"></i> Upload Bukti Pembayaran</h2>
+    
+    <form id="form-upload-bukti" enctype="multipart/form-data">
+      <input type="hidden" name="bookingId" id="input-booking-id" />
+      
+      <div class="form-group">
+        <label for="no_telp">
+          <i class="fas fa-phone"></i>
+          Nomor Telepon
+        </label>
+        <input 
+          type="text" 
+          id="no_telp" 
+          name="no_telp" 
+          class="form-control" 
+          placeholder="Masukkan nomor telepon Anda"
+          required
+        />
+      </div>
+      
+      <div class="form-group">
+        <label>
+          <i class="fas fa-id-card"></i>
+          Foto KTP
+        </label>
+        <div class="file-input-container">
+          <label class="file-input-label">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <span>Pilih File KTP</span>
+            <input 
+              type="file" 
+              name="ktp" 
+              accept="image/*" 
+              class="file-input"
+            />
+          </label>
+        </div>
+        <div class="file-info">
+          <i class="fas fa-info-circle"></i>
+          <span>Upload jika ingin mengganti KTP yang sudah ada</span>
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label>
+          <i class="fas fa-file-invoice-dollar"></i>
+          Bukti Transfer
+        </label>
+        <div class="file-input-container">
+          <label class="file-input-label">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <span>Pilih Bukti Transfer</span>
+            <input 
+              type="file" 
+              name="bukti" 
+              accept="image/*" 
+              class="file-input"
+              required
+            />
+          </label>
+        </div>
+        <div class="file-info">
+          <i class="fas fa-info-circle"></i>
+          <span>Format: JPG, PNG (maks 5MB). Pastikan nominal dan kode booking terbaca.</span>
+        </div>
+      </div>
+      
+      <button type="submit" class="btn-submit">
+        <i class="fas fa-paper-plane"></i>
+        Kirim Pembayaran
+      </button>
+    </form>
+  </div>
+
+  <script src="bayar.js"></script>
+</body>
+</html>

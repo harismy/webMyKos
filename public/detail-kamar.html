@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Kamar - Sistem MyKos</title>
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/detail-kamar.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <div class="logo">
+        <i class="fas fa-home"></i>
+        <h1>Sistem MyKos</h1>
+      </div>
+
+      <nav>
+        <a href="login.html" class="nav-link login">
+          <i class="fas fa-sign-in-alt"></i> Login
+        </a>
+        <a href="register.html" class="nav-link register">
+          <i class="fas fa-user-plus"></i> Daftar
+        </a>
+      </nav>
+    </div>
+
+    <div class="header-container">
+      <div id="auth-info">
+        <div id="user-info">
+          <i class="fas fa-user-circle"></i>
+          <span>Memuat informasi pengguna...</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <div class="room-detail-container">
+      <!-- Back Button -->
+      <a href="index.html" class="back-button">
+        <i class="fas fa-arrow-left"></i> Kembali ke Beranda
+      </a>
+
+      <!-- Room Detail Content -->
+      <div id="room-detail-content">
+        <!-- Loading State -->
+        <div class="loading-state">
+          <i class="fas fa-spinner fa-spin"></i>
+          <p>Memuat detail kamar...</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal for Images -->
+  <div id="image-modal" class="image-modal">
+    <div class="modal-content">
+      <button class="close-modal">
+        <i class="fas fa-times"></i>
+      </button>
+      <img src="" alt="Room Image">
+      <div class="image-title"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3><i class="fas fa-home"></i> MyKos</h3>
+        <p>Sistem manajemen kos modern dengan pengelolaan online yang mudah dan efisien.</p>
+        <p style="margin-top: 15px;">
+          <i class="fas fa-map-marker-alt"></i> Jl. Peta No. 12, Bandung
+        </p>
+      </div>
+
+      <div class="footer-section">
+        <h3><i class="fas fa-link"></i> Tautan Cepat</h3>
+        <ul class="footer-links">
+          <li><a href="index.html"><i class="fas fa-chevron-right"></i> Beranda</a></li>
+          <li><a href="index.html#rooms"><i class="fas fa-chevron-right"></i> Kamar Tersedia</a></li>
+          <li><a href="login.html"><i class="fas fa-chevron-right"></i> Login</a></li>
+          <li><a href="register.html"><i class="fas fa-chevron-right"></i> Daftar</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h3><i class="fas fa-phone"></i> Kontak Kami</h3>
+        <p><i class="fas fa-phone"></i> (021) 1234-5678</p>
+        <p><i class="fas fa-envelope"></i> support@mykos.id</p>
+        <p><i class="fas fa-clock"></i> Senin - Jumat: 08:00 - 17:00</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 MyKos - PT. INGGI Sistem Manajemen Kos. Hak Cipta Dilindungi.</p>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="detail-kamar.js"></script>
+</body>
+
+</html>

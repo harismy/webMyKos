@@ -1,0 +1,458 @@
+/* takeover.css - Tema konsisten dengan tenant dashboard */
+
+:root {
+  --primary-color: #2c3e50;
+  --secondary-color: #3498db;
+  --accent-color: #1abc9c;
+  --success-color: #27ae60;
+  --warning-color: #f39c12;
+  --danger-color: #e74c3c;
+  --light-color: #f8f9fa;
+  --dark-color: #2c3e50;
+  --sidebar-width: 250px;
+  --border-radius: 8px;
+  --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --transition: all 0.3s ease;
+}
+
+/* Takeover Container */
+.takeover-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.takeover-card {
+  background: white;
+  border-radius: var(--border-radius);
+  padding: 30px;
+  box-shadow: var(--box-shadow);
+  margin-bottom: 30px;
+}
+
+.takeover-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.takeover-header i {
+  font-size: 2rem;
+  color: var(--accent-color);
+}
+
+.takeover-header h1 {
+  color: var(--primary-color);
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+/* Info Box */
+.takeover-info {
+  background: #f8f9fa;
+  border-radius: var(--border-radius);
+  padding: 20px;
+  margin-bottom: 25px;
+  border-left: 4px solid var(--accent-color);
+}
+
+.takeover-info h3 {
+  color: var(--primary-color);
+  margin-top: 0;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Form Styling */
+.takeover-form .form-group {
+  margin-bottom: 25px;
+  position: relative;
+}
+
+.takeover-form label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 600;
+  color: var(--dark-color);
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.takeover-form label i {
+  color: var(--accent-color);
+  font-size: 1rem;
+}
+
+.takeover-form input,
+.takeover-form select,
+.takeover-form textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: var(--transition);
+  background: white;
+  color: #333;
+}
+
+.takeover-form input:focus,
+.takeover-form select:focus,
+.takeover-form textarea:focus {
+  outline: none;
+  border-color: var(--secondary-color);
+  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+}
+
+.takeover-form input:hover,
+.takeover-form select:hover,
+.takeover-form textarea:hover {
+  border-color: #b0b0b0;
+}
+
+/* File Upload */
+.file-upload-takeover {
+  margin: 25px 0;
+}
+
+.file-upload-label-takeover {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 600;
+  color: var(--dark-color);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.file-input-takeover {
+  width: 100%;
+  padding: 12px;
+  border: 2px dashed #ddd;
+  border-radius: var(--border-radius);
+  background: #fafafa;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.file-input-takeover:hover {
+  border-color: var(--secondary-color);
+  background: #f0f7ff;
+}
+
+.file-preview-takeover {
+  margin-top: 10px;
+  padding: 10px;
+  background: white;
+  border-radius: 6px;
+  border: 1px solid #e0e0e0;
+  display: none;
+  align-items: center;
+  gap: 8px;
+}
+
+.file-preview-takeover.active {
+  display: flex;
+}
+
+.file-preview-takeover i {
+  color: var(--success-color);
+}
+
+/* Buttons */
+.btn-container-takeover {
+  display: flex;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.btn-kembali-takeover {
+  background-color: #6c757d;
+  color: white;
+  padding: 12px 30px;
+  border: none;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  font-weight: 600;
+  transition: var(--transition);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-kembali-takeover:hover {
+  background-color: #5a6268;
+  transform: translateY(-2px);
+}
+
+.btn-submit-takeover {
+  background-color: var(--success-color);
+  color: white;
+  padding: 12px 30px;
+  border: none;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  font-weight: 600;
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.btn-submit-takeover:hover {
+  background-color: #229954;
+  transform: translateY(-2px);
+}
+
+.btn-submit-takeover:disabled {
+  background-color: #95a5a6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Loading States */
+.loading-takeover {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+}
+
+.loading-takeover i {
+  font-size: 48px;
+  color: var(--secondary-color);
+  margin-bottom: 20px;
+}
+
+.loading-takeover h3 {
+  color: var(--primary-color);
+  margin-bottom: 10px;
+}
+
+.loading-takeover p {
+  color: #666;
+}
+
+/* Error State */
+.error-state-takeover {
+  text-align: center;
+  padding: 40px;
+  color: var(--danger-color);
+  display: none;
+}
+
+.error-state-takeover i {
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+.error-state-takeover h3 {
+  color: var(--danger-color);
+  margin-bottom: 10px;
+}
+
+.error-state-takeover p {
+  color: #666;
+  margin-bottom: 20px;
+}
+
+/* Notes Box */
+.notes-box-takeover {
+  background-color: #e8f4fd;
+  padding: 15px;
+  border-radius: var(--border-radius);
+  margin: 20px 0;
+  border-left: 4px solid var(--secondary-color);
+}
+
+.notes-box-takeover h4 {
+  color: #004085;
+  margin-top: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.notes-box-takeover ul {
+  margin: 10px 0 0 0;
+  padding-left: 20px;
+  color: #004085;
+}
+
+.notes-box-takeover li {
+  margin-bottom: 5px;
+}
+
+.notes-box-takeover li:last-child {
+  margin-bottom: 0;
+}
+
+/* Custom Alerts */
+.custom-alert-overlay-takeover {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(3px);
+  z-index: 1999;
+  display: none;
+}
+
+.custom-alert-overlay-takeover.active {
+  display: block;
+  animation: fadeIn 0.3s ease;
+}
+
+.custom-alert-takeover {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  padding: 30px;
+  border-radius: var(--border-radius);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  z-index: 2000;
+  text-align: center;
+  max-width: 400px;
+  width: 90%;
+  display: none;
+  animation: slideDown 0.4s ease;
+}
+
+.custom-alert-takeover.active {
+  display: block;
+}
+
+.custom-alert-icon-takeover {
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+.custom-alert-icon-takeover.success {
+  color: var(--success-color);
+}
+
+.custom-alert-icon-takeover.error {
+  color: var(--danger-color);
+}
+
+.custom-alert-takeover h3 {
+  color: var(--primary-color);
+  margin-bottom: 15px;
+  font-size: 1.3rem;
+}
+
+.custom-alert-takeover p {
+  color: #666;
+  margin-bottom: 25px;
+  line-height: 1.5;
+}
+
+.custom-alert-btn-takeover {
+  background: var(--success-color);
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  border-radius: var(--border-radius);
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.custom-alert-btn-takeover:hover {
+  transform: translateY(-2px);
+}
+
+.custom-alert-btn-takeover.error {
+  background: var(--danger-color);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -60%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.fa-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .takeover-container {
+    padding: 15px;
+  }
+  
+  .takeover-card {
+    padding: 20px;
+  }
+  
+  .takeover-header {
+    flex-direction: column;
+    text-align: center;
+    gap: 10px;
+  }
+  
+  .takeover-header h1 {
+    font-size: 1.5rem;
+  }
+  
+  .btn-container-takeover {
+    flex-direction: column;
+  }
+  
+  .custom-alert-takeover {
+    padding: 20px;
+    width: 95%;
+  }
+}
+
+@media (max-width: 480px) {
+  .takeover-card {
+    padding: 15px;
+  }
+  
+  .takeover-info {
+    padding: 15px;
+  }
+  
+  .btn-submit-takeover,
+  .btn-kembali-takeover {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+}
